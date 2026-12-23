@@ -5,6 +5,7 @@ from tempfile import NamedTemporaryFile
 
 ASSET = Path(__file__).parent / "assets" / "catmug.jpg"
 OUTPUT = Path("/output/entry.png")
+OUTPUT_MODE = 0o644
 
 
 def main():
@@ -20,6 +21,7 @@ def main():
         with temp:
             temp.write(data)
         os.replace(temp.name, OUTPUT)
+        os.chmod(OUTPUT, OUTPUT_MODE)
     finally:
         Path(temp.name).unlink(missing_ok=True)
     print(f"Wrote {OUTPUT} ({len(data)} bytes)")
